@@ -220,7 +220,8 @@ class Doctrine_Data_Import extends Doctrine_Data
 				$obj->$func($value);
 			} elseif ($obj->getTable()->hasField($key)) {
 				if ($obj->getTable()->getTypeOf($key) === 'object') {
-					$value = unserialize($value);
+					// unserialize('') returned false silently before PHP 8.6, now it warns
+					$value = $value === '' ? false : unserialize($value);
 				}
 				$obj->set($key, $value);
 			} elseif ($obj->getTable()->hasRelation($key)) {

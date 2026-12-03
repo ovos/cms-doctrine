@@ -1,3 +1,11 @@
+8.5.2 (2026-12-03)
+------------------
+PHP 8.6 compatibility. No public API signatures changed.
+
+- Replaced `is_integer()` (deprecated in PHP 8.6) with `is_int()` in `Doctrine_Record::state()` and `Doctrine_Query_Abstract::execute()`; on 8.6 every record state change and every executed query raised a deprecation.
+- `Doctrine_Data_Import`: an empty string in an `object` column of a fixture no longer reaches `unserialize()`, which warns on it as of PHP 8.6 (the value stays `false`, as before).
+- CI: PHP 8.6 added to the test matrix. Full suite: 450 cases / 4373 assertions, 0 failures (PHP 8.3–8.6).
+
 8.5.1 (2026-06-17)
 ------------------
 Memory & performance release for the PHP 8.3–8.5 line. No public API signatures changed.
